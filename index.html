@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Universe ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --pink: #ff91ac;
+    --gold: #ffdf9e;
+    --dark: #210d24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Prevent the whole webpage from scrolling */
+    overscroll-behavior: none;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* Always fit the visible browser screen */
+    min-height: 0;
+    padding: clamp(10px, 2vh, 22px) 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+      linear-gradient(135deg, rgba(28,8,32,.85), rgba(90,20,65,.78)),
+      radial-gradient(circle at top, #87436d, #210d24);
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn .38s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 760px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, .7vh, 8px);
+}
+
+/* Tighten default spacing so each screen fits without page scrolling. */
+.content > p {
+    margin: .25em 0;
+}
+.content > h1,
+.content > h2 {
+    margin: .15em 0;
+}
+.content .glass {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 9vw, 5.5rem);
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+p {
+    line-height: 1.9;
+}
+
+.eyebrow {
+    font-size: .75rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #ffe3eb;
+}
+
+.small {
+    font-size: .8rem;
+    opacity: .8;
+}
+
+button {
+    border: none;
+    padding: 15px 29px;
+    border-radius: 40px;
+    margin: 10px;
+    background: linear-gradient(120deg, #ff91ac, #ffdda5);
+    color: #38152e;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: .95rem;
+    cursor: pointer;
+    box-shadow: 0 8px 30px #0004;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 35px #ff91ac55;
+}
+
+.glass {
+    padding: 30px;
+    border: 1px solid #ffffff35;
+    background: #ffffff16;
+    backdrop-filter: blur(14px);
+    border-radius: 25px;
+    box-shadow: 0 15px 55px #0004;
+}
+
+.heart-icon {
+    font-size: 70px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+/* WELCOME SCREEN */
+
+.welcome-title {
+    text-shadow: 0 5px 25px #ff7baf66;
+}
+
+.glowing {
+    color: #ffdfb0;
+    text-shadow: 0 0 25px #ff9ebc;
+}
+
+/* GAME */
+
+.game-area {
+    width: 100%;
+    max-width: 600px;
+    height: 360px;
+    margin: 25px auto;
+    position: relative;
+    border: 1px solid #ffffff55;
+    border-radius: 25px;
+    overflow: hidden;
+    background: #ffffff19;
+    box-shadow: inset 0 0 45px #0003;
+}
+
+.game-heart {
+    position: absolute;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    font-size: 48px;
+    cursor: pointer;
+    animation: heartbeat .72s infinite;
+    transition: left .3s, top .3s;
+}
+
+.game-heart:hover {
+    box-shadow: none;
+}
+
+.game-heart:active {
+    transform: scale(1.4);
+}
+
+.counter {
+    color: var(--gold);
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+#loveNote {
+    min-height: 65px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #ffe1ec;
+    font-style: italic;
+}
+
+/* FINAL LETTER */
+
+.letter {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(.66rem, 1.45vh, .98rem);
+    line-height: 1.22;
+    text-align: left;
+    white-space: pre-line;
+}
+
+.signature {
+    text-align: right;
+    color: var(--gold);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-top: 25px;
+}
+
+/* FLOATING ANIMATIONS */
+
+.floating {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 200;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 200;
+    pointer-events: none;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Keep each step locked to one screen on laptops and phones. */
+#letterScreen .heart-icon {
+    font-size: clamp(30px, 5vh, 48px);
+}
+#letterScreen .glass {
+    padding: clamp(8px, 1.2vh, 16px);
+}
+#letterScreen h2 {
+    font-size: clamp(1.25rem, 3.5vh, 2rem);
+}
+#letterScreen .signature {
+    font-size: clamp(.85rem, 1.8vh, 1.15rem);
+}
+#welcome .heart-icon,
+#reveal .heart-icon {
+    font-size: clamp(38px, 6vh, 62px);
+}
+
+@media (max-height: 700px) {
+    .eyebrow { font-size: .62rem; letter-spacing: 3px; }
+    .subtitle { font-size: .92rem; }
+    .content { gap: 2px; }
+    .glass { padding: 0; }
+    .game-area { height: 29vh; }
+    .letter { font-size: clamp(.62rem, 1.35vh, .82rem); line-height: 1.16; }
+}
+
+@media(max-width: 500px) {
+    .screen { padding: 8px 12px; }
+    .glass { padding: 0; }
+    .game-area { height: 28vh; min-height: 150px; }
+    .letter { font-size: clamp(.62rem, 1.35vh, .82rem); line-height: 1.18; }
+}
+
+@media (max-height: 560px) {
+    .screen { padding-top: 5px; padding-bottom: 5px; }
+    .heart-icon { font-size: 30px; }
+    .game-area { height: 25vh; min-height: 115px; }
+    #letterScreen .heart-icon { font-size: 25px; }
+    #letterScreen .glass { padding: 0; }
+    #letterScreen .letter { font-size: .62rem; line-height: 1.12; }
+}
+
+/* Refined romantic presentation: no cards or panels */
+.screen {
+    background-attachment: fixed;
+}
+.content {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .38);
+}
+.eyebrow {
+    color: #ffe4bb;
+    letter-spacing: 4px;
+    text-shadow: 0 0 16px rgba(255, 207, 169, .45);
+}
+h1, h2 {
+    text-shadow: 0 4px 22px rgba(0, 0, 0, .35);
+}
+.subtitle {
+    color: #fff0f4;
+}
+#letterScreen .content {
+    max-width: 700px;
+}
+#letterScreen .glass {
+    max-height: 100%;
+}
+#letterScreen .letter {
+    max-width: 650px;
+    margin: 8px auto;
+    text-align: center;
+    font-size: clamp(.7rem, 1.45vh, .95rem);
+    line-height: 1.24;
+}
+#letterScreen .signature {
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music: hidden, continuous, and without a visible control -->
+<audio id="backgroundMusic"
+       src="C:/My_codes/music/roja_flute.mp3"
+       autoplay
+       loop
+       preload="auto"></audio>
+
+
+<!-- ===================================== -->
+<!-- SCREEN 1: WELCOME -->
+<!-- ===================================== -->
+
+<section class="screen active" id="welcome">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            A little universe made just for you
+        </div>
+<div class="heart-icon">💗</div>
+
+        <h1 class="welcome-title">
+            Hey, <span class="glowing" id="welcomeName">My Love</span>...
+        </h1>
+
+        <p class="subtitle">
+            On December 14, the stars gave this world its
+            brightest wonder. Today, the universe
+            celebrates the beautiful soul who makes my world glow.
+        </p>
+
+        <p>
+            I have planned something special for you.
+
+            But first, you have a little mission to complete. ✨
+        </p>
+
+        <div class="glass">
+
+            <h2 style="font-size:1.8rem">
+                A Secret Birthday Adventure
+            </h2>
+
+            <p>
+                Seven little hearts are hiding in our universe.
+
+                Find every heart, unlock the secret,
+                and discover what I have prepared for you.
+            </p>
+
+            <p class="small">
+                Your little adventure is waiting. ❤️
+            </p>
+
+        </div>
+
+        <button onclick="startExperience()">
+            Begin Our Adventure 💌
+        </button>
+</div>
+</section>
+
+
+<!-- ===================================== -->
+<!-- SCREEN 2: HEART GAME -->
+<!-- ===================================== -->
+
+<section class="screen" id="mission">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            Level 1 - The Heart Collector
+        </div>
+
+        <h2>Find My 7 Hearts 💕</h2>
+
+        <p class="subtitle">
+            Every heart has a little secret message for you.
+        </p>
+
+        <p>
+            Tap the moving heart to collect it.
+
+            Collect all seven to unlock your surprise!
+        </p>
+
+        <div class="counter" id="counter">
+            Hearts collected: 0 / 7
+        </div>
+
+        <div class="game-area" id="gameArea">
+
+            <button
+                class="game-heart"
+                id="heart"
+                aria-label="Collect heart"
+                onclick="collectHeart()">
+                💖
+            </button>
+
+        </div>
+
+        <div id="loveNote">
+            Your first little heart is waiting...
+        </div>
+
+        <p class="small">
+            Don't let the little heart escape! 😉
+        </p>
+
+    </div>
+</section>
+
+
+<!-- ===================================== -->
+<!-- SCREEN 3: REVEAL -->
+<!-- ===================================== -->
+
+<section class="screen" id="reveal">
+
+    <div class="content">
+
+        <div class="heart-icon">💝</div>
+
+        <div class="eyebrow">
+            All hearts collected
+        </div>
+
+        <h1>You Did It!</h1>
+
+        <p class="subtitle">
+            You found all seven hearts.
+        </p>
+
+        <div class="glass">
+
+            <h2 style="font-size:2rem">
+                But guess what?
+            </h2>
+
+            <p>
+                Those seven hearts were just a tiny
+                representation of the love I have for you.
+
+                And now, your real birthday gift is waiting.
+            </p>
+
+        </div>
+
+        <button onclick="openLetter()">
+            Unlock Your Birthday Gift 🎁
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ===================================== -->
+<!-- SCREEN 4: BIRTHDAY LETTER -->
+<!-- ===================================== -->
+
+<section class="screen" id="letterScreen">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            A letter from my heart
+        </div>
+
+        <div class="glass">
+
+            <div class="heart-icon">❤️</div>
+
+            <h2>
+                Happy Birthday,
+                <span id="letterName">My Queen</span>!
+            </h2>
+
+            <div class="letter" id="finalLetter">
+
+My love,
+
+You make my world brighter just by being in it.
+Thank you for every smile, every hug, and every little moment.
+
+I choose you today, tomorrow, and always.
+May your life be as beautiful as your heart.
+
+Happy Birthday, my forever love. ❤️
+
+</div>
+
+            <div class="signature">
+                Forever yours,<br>
+                Your Loving Husband ❤️
+            </div>
+
+        </div>
+
+        <h2 class="glowing">
+            Happy Birthday, My Love! 🎂
+        </h2>
+
+        <p>
+            Our story is my favourite story.
+            And it is still being written. 💗
+        </p>
+
+        <button id="oneMoreSurpriseButton" onclick="celebrate()">
+            One More Surprise! 🎉
+        </button>
+
+    </div>
+</section>
+
+
+<script>
+
+
+// ============================================
+// BACKGROUND MUSIC (NO VISIBLE MUSIC BUTTON)
+// ============================================
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+backgroundMusic.volume = 0.65;
+
+function startBackgroundMusic() {
+    if (!backgroundMusic) return;
+    const playAttempt = backgroundMusic.play();
+    if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+            // Browser autoplay policies may block sound until the first user gesture.
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", startBackgroundMusic);
+window.addEventListener("pointerdown", startBackgroundMusic, { once: true });
+window.addEventListener("keydown", startBackgroundMusic, { once: true });
+
+// ============================================
+// 1. PERSONAL DETAILS - EDIT THESE
+// ============================================
+
+const wifeName = "Keerthana";
+const husbandName = "Your Loving Husband";
+
+
+// ============================================
+// 2. YOUR LAPTOP PHOTO PATHS
+// ============================================
+
+const photos = [
+    "C:/My_codes/photos/DSC01958.jpg",
+    "C:/My_codes/photos/DSC07354.jpg",
+    "C:/My_codes/photos/DSC07379.jpg",
+    "C:/My_codes/photos/DSC07388.jpg",
+    "C:/My_codes/photos/DSC07966.jpg"
+];
+
+
+// ============================================
+// 4. FIVE HEART MESSAGES
+// ============================================
+
+const heartMessages = [
+
+    "❤️ You are the little wonder that makes my ordinary days magical.",
+
+    "💕 Your smile is my sunrise after every cloudy day.",
+
+    "💗 Loving you feels like finding a rainbow in every season.",
+
+    "💖 You bring seven colours of joy to even my quietest moments.",
+
+    "💝 If the stars could write, every one would spell your name.",
+
+    "🌈 You make my world brighter, softer, and full of beautiful surprises.",
+
+    "✨ My favourite wonder is not in the sky — it is you, always."
+
+];
+
+
+// ============================================
+// 5. GAME VARIABLES
+// ============================================
+
+let collected = 0;
+let heartInterval = null;
+
+
+// ============================================
+// 6. PERSONALIZE NAMES
+// ============================================
+
+document.getElementById("welcomeName").innerText = wifeName;
+document.getElementById("letterName").innerText = wifeName;
+
+document.querySelector(".signature").innerHTML =
+    "Forever yours,<br>" + husbandName + " ❤️";
+
+document.title = "Happy Birthday " + wifeName + " ❤️";
+
+
+// ============================================
+// 7. SCREEN MANAGEMENT
+// ============================================
+
+function showScreen(screenId, photoIndex = null) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    const screen = document.getElementById(screenId);
+
+    if (photoIndex !== null) {
+
+        const photoPath = photos[photoIndex];
+
+        screen.style.backgroundImage =
+            `linear-gradient(
+                rgba(30, 8, 35, 0.73),
+                rgba(30, 8, 35, 0.78)
+            ), url("${photoPath}")`;
+
+    } else {
+
+        screen.style.backgroundImage = "";
+        screen.style.backgroundSize = "";
+        screen.style.backgroundPosition = "";
+        screen.style.backgroundRepeat = "";
+
+    }
+
+    screen.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ============================================
+// 9. START THE EXPERIENCE
+// ============================================
+
+function startExperience() {
+
+    startBackgroundMusic();
+    collected = 0;
+
+    document.getElementById("counter").innerText =
+        "Hearts collected: 0 / 7";
+
+    document.getElementById("loveNote").innerText =
+        "Your first little heart is waiting...";
+
+    document.getElementById("heart").style.display = "block";
+
+    showScreen("mission", 1);
+
+    // Wait one paint so the game area has its final visible dimensions.
+    requestAnimationFrame(placeHeart);
+}
+
+
+// ============================================
+// 10. PLACE THE MOVING HEART
+// ============================================
+
+function placeHeart() {
+
+    const heart = document.getElementById("heart");
+    const area = document.getElementById("gameArea");
+
+    const maxX = Math.max(0, area.clientWidth - 65);
+    const maxY = Math.max(0, area.clientHeight - 65);
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+}
+
+
+// ============================================
+// 11. COLLECT THE HEART
+// ============================================
+
+function collectHeart() {
+
+    if (collected >= 7) return;
+
+    collected++;
+
+    document.getElementById("counter").innerText =
+        "Hearts collected: " + collected + " / 7";
+
+    document.getElementById("loveNote").innerText =
+        heartMessages[collected - 1];
+
+    // Change the background photo as she progresses.
+    if (collected === 1) {
+        showGamePhoto(2);
+    }
+
+    if (collected === 2) {
+        showGamePhoto(3);
+    }
+
+    if (collected === 3) {
+        showGamePhoto(1);
+    }
+
+    if (collected < 7) {
+
+        placeHeart();
+
+    } else {
+
+        document.getElementById("heart").style.display = "none";
+
+        document.getElementById("loveNote").innerText =
+            "Every heart belongs to you. I love you! ❤️";
+
+        setTimeout(() => {
+
+            showScreen("reveal", 4);
+
+        }, 450);
+
+    }
+}
+
+
+// ============================================
+// 12. CHANGE GAME PHOTO
+// ============================================
+
+function showGamePhoto(index) {
+
+    const game = document.getElementById("mission");
+
+    game.style.backgroundImage =
+        `linear-gradient(
+            rgba(30, 8, 35, 0.73),
+            rgba(30, 8, 35, 0.78)
+        ), url("${photos[index]}")`;
+
+}
+
+
+// ============================================
+// 13. OPEN THE FINAL LETTER
+// ============================================
+
+function openLetter() {
+
+    showScreen("letterScreen", 4);
+
+    startFloatingHearts();
+}
+
+
+// ============================================
+// 14. FLOATING HEART ANIMATION
+// ============================================
+
+function startFloatingHearts() {
+
+    if (heartInterval) return;
+
+    heartInterval = setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+
+        const symbols = [
+            "❤️", "💕", "💗", "💝", "✨", "🌹"
+        ];
+
+        heart.innerText =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (20 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+
+    }, 450);
+}
+
+
+// ============================================
+// 15. FINAL CELEBRATION
+// ============================================
+
+function celebrate() {
+
+    const surpriseButton = document.getElementById("oneMoreSurpriseButton");
+    if (surpriseButton) surpriseButton.remove();
+
+    const symbols = [
+        "🎉", "❤️", "💖", "🌹", "✨", "💝", "🎂"
+    ];
+
+    for (let i = 0; i < 65; i++) {
+
+        setTimeout(() => {
+
+            const item = document.createElement("div");
+
+            item.className = "confetti";
+
+            item.innerText =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            item.style.left = Math.random() * 100 + "vw";
+
+            item.style.fontSize =
+                (20 + Math.random() * 30) + "px";
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 4500);
+
+        }, i * 65);
+
+    }
+
+    startFloatingHearts();
+
+    // Keep the birthday letter visible.
+}
+
+
+// ============================================
+// 16. CHECK LOCAL FILES
+// ============================================
+
+// The browser loads the images and music from the
+// relative paths in the project folder.
+// Open this page using VS Code Live Server.
+
+</script>
+
+</body>
+</html>
