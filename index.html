@@ -619,10 +619,10 @@ const husbandName = "Your Loving Husband";
 // ============================================
 
 const photos = [
-    "photos/DSC07354.jpg",
-    "photos/DSC07379.jpg",
-    "photos/DSC07388.jpg",
-    "photos/DSC07966.jpg"
+    "photos/DSC07354.jpg", // Photo 1
+    "photos/DSC07379.jpg", // Photo 2
+    "photos/DSC07388.jpg", // Photo 3
+    "photos/DSC07966.jpg"  // Photo 4
 ];
 
 
@@ -682,9 +682,12 @@ function showScreen(screenId, photoIndex = null) {
 
     const screen = document.getElementById(screenId);
 
-    if (photoIndex !== null) {
+    if (photoIndex !== null && photos[photoIndex]) {
 
-        const photoPath = photos[photoIndex];
+        const photoPath = new URL(
+            photos[photoIndex],
+            document.baseURI
+        ).href;
 
         screen.style.backgroundImage =
             `linear-gradient(
@@ -692,13 +695,16 @@ function showScreen(screenId, photoIndex = null) {
                 rgba(30, 8, 35, 0.78)
             ), url("${photoPath}")`;
 
+        screen.style.backgroundSize = "cover";
+        screen.style.backgroundPosition = "center center";
+        screen.style.backgroundRepeat = "no-repeat";
+
     } else {
 
         screen.style.backgroundImage = "";
         screen.style.backgroundSize = "";
         screen.style.backgroundPosition = "";
         screen.style.backgroundRepeat = "";
-
     }
 
     screen.classList.add("active");
@@ -727,7 +733,7 @@ function startExperience() {
 
     document.getElementById("heart").style.display = "block";
 
-    showScreen("mission", 1);
+    showScreen("mission", 0);
 
     // Wait one paint so the game area has its final visible dimensions.
     requestAnimationFrame(placeHeart);
@@ -772,15 +778,15 @@ function collectHeart() {
 
     // Change the background photo as she progresses.
     if (collected === 1) {
-        showGamePhoto(2);
+        showGamePhoto(1);
     }
 
     if (collected === 2) {
-        showGamePhoto(3);
+        showGamePhoto(2);
     }
 
     if (collected === 3) {
-        showGamePhoto(1);
+        showGamePhoto(0);
     }
 
     if (collected < 7) {
@@ -796,7 +802,7 @@ function collectHeart() {
 
         setTimeout(() => {
 
-            showScreen("reveal", 4);
+            showScreen("reveal", 3);
 
         }, 450);
 
@@ -812,12 +818,25 @@ function showGamePhoto(index) {
 
     const game = document.getElementById("mission");
 
+    if (!photos[index]) {
+        console.error("Photo not found at index:", index);
+        return;
+    }
+
+    const photoPath = new URL(
+        photos[index],
+        document.baseURI
+    ).href;
+
     game.style.backgroundImage =
         `linear-gradient(
             rgba(30, 8, 35, 0.73),
             rgba(30, 8, 35, 0.78)
-        ), url("${photos[index]}")`;
+        ), url("${photoPath}")`;
 
+    game.style.backgroundSize = "cover";
+    game.style.backgroundPosition = "center center";
+    game.style.backgroundRepeat = "no-repeat";
 }
 
 
@@ -827,7 +846,7 @@ function showGamePhoto(index) {
 
 function openLetter() {
 
-    showScreen("letterScreen", 4);
+    showScreen("letterScreen", 3);
 
     startFloatingHearts();
 }
@@ -914,9 +933,8 @@ function celebrate() {
 // 16. CHECK LOCAL FILES
 // ============================================
 
-// The browser loads the images and music from the
-// relative paths in the project folder.
-// Open this page using VS Code Live Server.
+// Images and music are loaded from paths relative to this page.
+// These paths work both with VS Code Live Server and GitHub Pages.
 
 </script>
 
